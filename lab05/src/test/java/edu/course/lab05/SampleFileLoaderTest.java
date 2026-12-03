@@ -33,11 +33,12 @@ class SampleFileLoaderTest {
                 "S-5;fox;cam;16;PROCESSED"), StandardCharsets.UTF_8);
         LoadResult result = new SampleFileLoader().load(file);
         assertEquals(2, result.getSamples().size());
-        assertEquals(3, result.getErrors().size());
+        assertEquals(4, result.getErrors().size());
         assertEquals(3, result.getErrors().get(0).getLineNumber());
         assertEquals("label", result.getErrors().get(0).getField());
         assertEquals("featureCount", result.getErrors().get(1).getField());
         assertEquals("status", result.getErrors().get(2).getField());
+        assertEquals("row", result.getErrors().get(3).getField());
     }
 
     @Test void reportsEmptyFieldsAndNonPositiveFeatureCount() throws IOException {
