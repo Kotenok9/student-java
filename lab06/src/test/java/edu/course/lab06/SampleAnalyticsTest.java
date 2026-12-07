@@ -22,11 +22,19 @@ class SampleAnalyticsTest {
         ));
     }
 
+    private List<String> ids(List<DataSample> samples) {
+        List<String> result = new ArrayList<>();
+        for (DataSample sample : samples) {
+            result.add(sample.getId());
+        }
+        return result;
+    }
+
     @Test
     void countsObservationsByStatus() {
         Map<SampleStatus, Integer> counts = analytics.countByStatus(samples());
 
-        assertEquals(2, counts.size());
+        assertEquals(3, counts.size());
         assertEquals(2, counts.get(SampleStatus.READY));
         assertEquals(1, counts.get(SampleStatus.NEW));
         assertEquals(1, counts.get(SampleStatus.PROCESSED));
@@ -42,13 +50,12 @@ class SampleAnalyticsTest {
     @Test
     void sortsByFeatureCountAndThenIdWithoutChangingInput() {
         List<DataSample> original = samples();
-        List<String> originalOrder = original.stream().map(DataSample::getId).toList();
+        List<String> originalOrder = ids(original);
 
         List<DataSample> sorted = analytics.sortedByFeatureCount(original);
 
-        assertEquals(List.of("s-01", "s-02", "s-03", "s-04"),
-                sorted.stream().map(DataSample::getId).toList());
-        assertEquals(originalOrder, original.stream().map(DataSample::getId).toList());
+        assertEquals(List.of("s-01", "s-02", "s-03", "s-04"), ids(sorted));
+        assertEquals(originalOrder, ids(original));
         assertNotSame(original, sorted);
     }
 
