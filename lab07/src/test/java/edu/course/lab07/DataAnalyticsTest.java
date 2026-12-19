@@ -32,6 +32,13 @@ class DataAnalyticsTest {
                 s("c","Dog",6,SampleStatus.PROCESSED))));
     }
 
+    @Test void returnsUniqueSourcesInFirstAppearanceOrder() {
+        assertEquals(List.of("camera", "sensor"), List.copyOf(analytics.uniqueSources(List.of(
+                new DataSample("a", "Cat", "Camera", 8, SampleStatus.READY),
+                new DataSample("b", "Dog", "sensor", 4, SampleStatus.NEW),
+                new DataSample("c", "Bird", "camera", 6, SampleStatus.PROCESSED)))));
+    }
+
     @Test void findsMaximumAndReturnsEmptyOptional() {
         assertEquals("b", analytics.findMaxFeatureCount(List.of(
                 s("a","Cat",8,SampleStatus.READY), s("b","Dog",12,SampleStatus.NEW)))
