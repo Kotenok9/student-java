@@ -1,11 +1,13 @@
 package edu.course.lab07;
 
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
@@ -33,6 +35,15 @@ public final class DataAnalytics {
                 .map(label -> label.trim().toLowerCase(Locale.ROOT))
                 .collect(Collectors.groupingBy(label -> label, TreeMap::new,
                         Collectors.counting()));
+    }
+
+    /** Возвращает уникальные нормализованные источники в порядке первого появления. */
+    public Set<String> uniqueSources(List<DataSample> samples) {
+        Objects.requireNonNull(samples, "samples");
+        return samples.stream().filter(Objects::nonNull)
+                .map(DataSample::getSource)
+                .map(source -> source.trim().toLowerCase(Locale.ROOT))
+                .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
     public Optional<DataSample> findMaxFeatureCount(List<DataSample> samples) {
